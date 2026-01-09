@@ -13,9 +13,7 @@ export const initDependencies = () => {
   // 3. Driving Adapter
   const pingController = new PingController(pingService);
 
-  // Trả về những thứ mà App cần dùng (thường là Controller)
   return {
     pingController,
-    // sau này có userController, authController thì return thêm ở đây
   };
 };
