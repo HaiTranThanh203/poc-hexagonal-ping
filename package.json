@@ -1,0 +1,31 @@
+{
+  "name": "poc-hexagonal-ping",
+  "version": "1.0.0",
+  "description": "this repository is learning about hexagonal architecture",
+  "main": "index.js",
+  "scripts": {
+    "dev": "ts-node-dev --respawn --transpile-only src/app.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HaiTranThanh203/poc-hexagonal-ping.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/HaiTranThanh203/poc-hexagonal-ping/issues"
+  },
+  "homepage": "https://github.com/HaiTranThanh203/poc-hexagonal-ping#readme",
+  "dependencies": {
+    "express": "^5.2.1",
+    "ts-node-dev": "^2.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.0.3",
+    "nodemon": "^3.1.11",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
