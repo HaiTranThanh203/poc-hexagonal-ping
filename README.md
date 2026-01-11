@@ -52,5 +52,13 @@ Interface Adapters: Controllers, Gateways, Presenters (Cầu nối).
 Framework
 Đặc điểm: quy định rất kỹ cấu trúc bên trong Core ,tách biệt rõ ràng giữa Entities (những object nghiệp vụ thuần túy) và Use Cases (hành động cụ thể của người dùng).
 
+## Tạo unit test
+- Viết unit có 2 case để test service trong core xem có hoạt động đúng logic không? sử dụng jest 
+case 1 : get gia tri 
+case 2 : post và  count +1 
 
-
+Cầu hỏi : 
+1 .Tại sao nó lại dễ test hơn ? có phải tách riêng ra thì test service (logic dễ hơn mà ko cần quan tâm db ??)
+2. Hexagon có phải là clean architecture không ?
+3.KHi mà muốn phát triển thêm thì có phải đi từ core ( nghiệp vụ ) theo đúng dependency rule ? sửa core => ports 
+ 
