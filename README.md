@@ -86,25 +86,30 @@ Framework
 + xem lịch sử nạp rút của 1 tài khoản  
 
 ## Tạo unit test
-Test service : WalletService (5 unit test -17 test cases )
-    deposit
-       should deposit amount and create transaction record 
-       should throw error if wallet does not exist on deposit 
-       should throw error if deposit amount is non-positive
-       should rollback balance if saving transaction fails
-    withdrawMoney
-       should withdraw amount and create transaction record 
-       should throw error if balance is insufficient 
-       should throw error if wallet does not exist on withdrawal
-       should throw error if withdraw amount is non-positive 
-    getWalletByUser
-       should return the correct balance 
-       should throw error if wallet not found for balance check
-       should throw error for invalid userId input 
-    getAllWallets
-       should return all wallets
-    getTransactionHistory
-       should return transaction history for user 
-       should return an empty array if no transactions found
-       should propagate error from repository
-       should throw error for invalid userId 
+ Kiểm thử Service: WalletService (5 unit test - 17 trường hợp kiểm thử)
+
+deposit (Nạp tiền)
+     Thực hiện nạp tiền và tạo bản ghi giao dịch thành công.
+     Báo lỗi nếu ví không tồn tại khi nạp tiền.
+     Báo lỗi nếu số tiền nạp không dương (<= 0).
+     Hoàn tác (rollback) số dư nếu quá trình lưu giao dịch thất bại.
+
+withdrawMoney (Rút tiền)
+     Thực hiện rút tiền và tạo bản ghi giao dịch thành công.
+     Báo lỗi nếu số dư không đủ.
+     Báo lỗi nếu ví không tồn tại khi rút tiền.
+     Báo lỗi nếu số tiền rút không dương (<= 0).
+
+getWalletByUser (Lấy thông tin ví theo User)
+     Trả về chính xác số dư hiện tại.
+     Báo lỗi nếu không tìm thấy ví để kiểm tra số dư.
+     Báo lỗi nếu `userId` đầu vào không hợp lệ.
+
+getAllWallets (Lấy danh sách tất cả ví)**
+     Trả về danh sách toàn bộ các ví.
+
+getTransactionHistory (Lấy lịch sử giao dịch)**
+     Trả về lịch sử giao dịch của người dùng.
+     Trả về mảng rỗng nếu không tìm thấy giao dịch nào.
+     Chuyển tiếp lỗi từ repository nếu có sự cố.
+     Báo lỗi nếu `userId` không hợp lệ.
