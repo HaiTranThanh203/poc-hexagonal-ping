@@ -15,7 +15,30 @@ và 2 phần này giao tiếp thông qua ports và adapters.
 Các adapters giao tiếp vs core thông qua ports
 - **Dependency Rule**: Các phụ thuộc đều phải hướng vào domain core nghĩa là trong thư mục src/core,TUYỆT ĐỐI KHÔNG ĐƯỢC viết dòng code nào import từ src/adapters
 vaf Hexagonal Architecture sống chết dựa trên quy tắc: Dependency Rule (Mũi tên phụ thuộc hướng vào trong). giúp core không phụ thuộc vào Adapter 
+(tìm hiểu thêm )- Nguyên tắc của sự phụ thuộc :
+file A import file B =>  file A phụ thuộc vào file B ( nếu file B bị xóa , hay sửa đổi file B sẽ bị biên dịch lỗi ) dựa vào nguyên tắc đó áp dụng vào hexagon architecture ta có thể hiểu như sau : 
+Code ở thư mục adapter được phép import từ core , nhưng code từ core không được import từ adapters , nếu ngược lại thì sẽ không còn là dependence rule nữa , nghiệp vụ lúc này sẽ phụ thuộc vào cơ sở hạ tầng.
+vdu đúng : 
+trong file src/adapters/driving/PingController.ts
+ta có thể import import { IPingUseCase } from "../../../core/ports/driving/IPingUseCase";
+export class PingController {
+    // Controller sử dụng Interface của Core để định kiểu dữ liệu
+    constructor(private pingUseCase: IPingUseCase) {} 
+}
+vdu import sai :
+trong src/core import code trong adapters :
+ Chỉ import các file nằm trong nội bộ folder 'core'
+import { Ping } from "../../domain/Ping";
+import { IPingUseCase } from "../ports/driving/IPingUseCase";
+import { IPingRepository } from "../ports/driven/IPingRepository";
 
+// ❌ KHÔNG HỀ CÓ dòng import nào từ folder 'adapters' như thế này:
+// import { InMemoryPingRepository } from "../../adapters/driven/database/InMemoryPingRepository";
+
+export class PingService implements IPingUseCase {
+    // Service chỉ biết đến Interface, không biết class cụ thể bên ngoài
+    constructor(private repository: IPingRepository) {} 
+}
 ## Lợi ích 
 -  VIệc chia tách core logic và external tech giúp không cần ràng buộc công nghệ chỉ cần quan tâm đến core ( vdu khi khởi tạo dư án chỉ cần quan tâm core trước mà không cần quan tâm database là mysql hay sql )
 - Dễ dang mở rộng và maintain 
