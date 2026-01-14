@@ -6,5 +6,5 @@ export interface IWalletUseCase {
     depositMoney(userId: string, amount: number): Promise<Wallet>;
     withdrawMoney(userId: string, amount: number): Promise<Wallet>;
     getAllWallets(): Promise<Wallet[]>;
-    getTransactionHistory(userId: string): Promise<Transaction[]>; 
+    getTransactionHistory(userId: string): Promise<Transaction[]>;  
 }

@@ -14,5 +14,18 @@ services:
     volumes:
       - mongo_data:/data/db # Lưu trữ data 
 
+# app:
+#     build: .
+#     container_name: poc-hexagonal-ping
+#     restart: always
+#     ports:
+#       - "3000:3000"
+#     environment:
+      
+#       - MONGO_URI=mongodb://admin:password123@mongo:27017/ping_database?authSource=admin
+#       - PORT=3000
+#     depends_on:
+#       - mongo_db # Chờ mongo chạy xong mới chạy app
+
 volumes:
   mongo_data:

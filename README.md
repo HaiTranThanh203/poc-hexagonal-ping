@@ -75,13 +75,36 @@ Interface Adapters: Controllers, Gateways, Presenters (Cầu nối).
 Framework
 Đặc điểm: quy định rất kỹ cấu trúc bên trong Core ,tách biệt rõ ràng giữa Entities (những object nghiệp vụ thuần túy) và Use Cases (hành động cụ thể của người dùng).
 
-## Tạo unit test
-- Viết unit có 2 case để test service trong core xem có hoạt động đúng logic không? sử dụng jest 
-case 1 : get gia tri 
-case 2 : post và  count +1 
 
-Cầu hỏi : 
-1 .Tại sao nó lại dễ test hơn ? có phải tách riêng ra thì test service (logic dễ hơn mà ko cần quan tâm db ??)
-2. Hexagon có phải là clean architecture không ?
-3.KHi mà muốn phát triển thêm thì có phải đi từ core ( nghiệp vụ ) theo đúng dependency rule ? sửa core => ports 
- 
+// sau khi scale dự án -> ptrien theo hướng viết test trước sau đó ms code 
+## Scale dự án 
+.scale dự án thành ví điện tử mini bao gồm các tính  năng :
++ nạp tiền 
++ rút tiền
++ xem số dư cá nhân 
++ xem tổng tài khoản
++ xem lịch sử nạp rút của 1 tài khoản  
+
+## Tạo unit test
+Test service : WalletService (5 unit test -17 test cases )
+    deposit
+       should deposit amount and create transaction record 
+       should throw error if wallet does not exist on deposit 
+       should throw error if deposit amount is non-positive
+       should rollback balance if saving transaction fails
+    withdrawMoney
+       should withdraw amount and create transaction record 
+       should throw error if balance is insufficient 
+       should throw error if wallet does not exist on withdrawal
+       should throw error if withdraw amount is non-positive 
+    getWalletByUser
+       should return the correct balance 
+       should throw error if wallet not found for balance check
+       should throw error for invalid userId input 
+    getAllWallets
+       should return all wallets
+    getTransactionHistory
+       should return transaction history for user 
+       should return an empty array if no transactions found
+       should propagate error from repository
+       should throw error for invalid userId 
