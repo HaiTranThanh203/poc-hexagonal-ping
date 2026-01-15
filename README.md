@@ -1,5 +1,22 @@
-# Hexagonal Architecture — Memo
 
+#  Hexagonal Wallet - Refactored
+
+> Được refactor thiết ké từ sử dụng "service " sang dùng "usecase "
+# Những thay đổi chính
+-Thay vì gộp hết logic để cho service xử lí đã tách nhỏ thành các usecase độc lập  
+
+
+### 📂 Cấu trúc thư mục mới (Screaming Architecture)
+src/core/use-cases/
+ ├── deposit/                  #  MỌI THỨ VỀ NẠP TIỀN Ở ĐÂY
+ │   ├── DepositCommand.ts     # Input: Chỉ chứa data nạp (có validate)
+ │   ├── DepositResult.ts      # Output: Chỉ trả về data cần thiết
+ │   ├── DepositUseCase.ts     # Logic: Xử lý nghiệp vụ
+ │   └── DepositUseCase.spec.ts # Test: Test riêng biệt
+ ├── withdraw/                 #  RÚT TIỀN
+ ├── get-balance/              #  XEM SỐ DƯ
+ └── get-history
+# Hexagonal Architecture — Memo
 ## Tổng quan 
 Hexagonal Architecture (hay còn được gọi là kiến trúc  Ports & Adapters) là 1 kiến trúc trong thiết kế phần mềm.
 Hexagonal Architecture chia kiến trúc làm 2 phần riêng biệt  domain core (chứa logic - business/application) và infrastructure bên ngoài ví dụ ui , database .
@@ -113,3 +130,5 @@ getTransactionHistory (Lấy lịch sử giao dịch)**
      Trả về mảng rỗng nếu không tìm thấy giao dịch nào.
      Chuyển tiếp lỗi từ repository nếu có sự cố.
      Báo lỗi nếu `userId` không hợp lệ.
+***  Cập nhật refactor code theo hướng usecase 
+chia service theo hướng truyền thống thành usecase .MỖi use case bao gồm 3 phần (DTO-res and req and usecase )

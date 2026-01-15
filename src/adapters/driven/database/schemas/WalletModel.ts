@@ -4,6 +4,7 @@ import mongoose, { Schema, Document } from "mongoose";
 export interface IWalletDoc extends Document {
   userId: string;
   balance: number;
+  fullName?: string;
 }
 
 const WalletSchema: Schema = new Schema(
@@ -19,6 +20,10 @@ const WalletSchema: Schema = new Schema(
       required: true, 
       default: 0 
     },
+    fullName: {
+      type: String,
+      required: false
+    }
   },
   {
     timestamps: true, // Tự động thêm createdAt, updatedAt

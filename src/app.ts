@@ -20,7 +20,6 @@ app.get("/ping", pingController.getPing.bind(pingController));
 app.post("/ping", pingController.sendPing.bind(pingController));
 app.post("/deposit", walletController.deposit.bind(walletController));
 app.post("/withdraw", walletController.withdraw.bind(walletController));
-app.get("/wallet", walletController.getAllWallets.bind(walletController));
 app.get("/wallet/:userId", walletController.getBalance.bind(walletController));
 app.get("/history/:userId", walletController.getHistory.bind(walletController));
 

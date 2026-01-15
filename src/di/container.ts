@@ -6,6 +6,10 @@ import { MongoPingRepository } from "../adapters/driven/MongoPingRepository";
 import { WalletService } from '../core/services/WalletService';
 import { WalletController } from '../adapters/driving/api/WalletController';
 import { MongoTransactionRepository } from '../adapters/driven/MongoTransactionRepository';
+import { DepositUseCase } from '../core/use-cases/deposit/DepositUseCase';
+import { WithdrawUseCase } from '../core/use-cases/withdraw/WithdrawUseCase';
+import { GetBalanceUseCase } from '../core/use-cases/get-balance/GetBalanceUseCase';
+import { GetHistoryUseCase } from '../core/use-cases/get-history/GetHistoryUseCase';
 
 // Hàm này đóng vai trò là "Container" chứa tất cả các dependencies
 export const initDependencies = () => {
@@ -16,18 +20,19 @@ export const initDependencies = () => {
   const mongoWalletRepository = new MongoWalletRepository();
   const mongoTransactionRepository = new MongoTransactionRepository();
 
-  
+  const depositUseCase = new DepositUseCase(mongoWalletRepository, mongoTransactionRepository);
+  const withdrawUseCase = new WithdrawUseCase(mongoWalletRepository, mongoTransactionRepository);
+  const getBalanceUseCase = new GetBalanceUseCase(mongoWalletRepository);
+  const getHistoryUseCase = new GetHistoryUseCase(mongoTransactionRepository);
+
 
   // 2. Core Service
   const pingService = new PingService(pingRepository);
-  const walletService = new WalletService(
-    mongoWalletRepository,
-    mongoTransactionRepository
-  );
+ 
 
   // 3. Driving Adapter
   const pingController = new PingController(pingService);
-  const walletController = new WalletController(walletService);
+  const walletController = new WalletController(depositUseCase, withdrawUseCase, getBalanceUseCase, getHistoryUseCase);
 
   return {
     pingController,
